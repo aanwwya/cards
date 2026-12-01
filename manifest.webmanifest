@@ -1,0 +1,18 @@
+{
+  "name": "Little Digital Letters",
+  "short_name": "Letters",
+  "description": "Send a little digital letter to someone you love.",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#3fa9e2",
+  "theme_color": "#3fa9e2",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-scene="meadow">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#3fa9e2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="Little digital letters, until I can get you a real one.">
+<title>Little Digital Letters</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>
+try {
+  var saved = JSON.parse(localStorage.getItem("digitalLetters.v1") || "{}");
+  if (saved.theme === "dark" || saved.theme === "light") document.documentElement.dataset.theme = saved.theme;
+  if (["meadow", "dusk", "night", "frost"].indexOf(saved.scene) > -1) document.documentElement.dataset.scene = saved.scene;
+} catch (err) {}
+</script>
+</head>
+<body>
+<div class="scene" aria-hidden="true">
+  <div class="sky"></div>
+  <div class="celestial"></div>
+  <div class="clouds"><span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span><span class="cloud c4"></span></div>
+  <svg class="scene-art" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMax slice">
+    <defs>
+      <linearGradient id="gGrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="gs1"/><stop offset="1" class="gs2"/></linearGradient>
+      <linearGradient id="gStone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="ss1"/><stop offset="1" class="ss2"/></linearGradient>
+      <linearGradient id="gRoof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="rs1"/><stop offset="1" class="rs2"/></linearGradient>
+      <linearGradient id="gLeaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="ls1"/><stop offset="1" class="ls2"/></linearGradient>
+      <g id="tree">
+        <rect x="-7" y="-50" width="14" height="50" rx="5" class="v-wood-dark"/>
+        <circle cx="0" cy="-72" r="42" class="v-leaf"/>
+        <circle cx="-30" cy="-48" r="28" class="v-leaf"/>
+        <circle cx="30" cy="-48" r="28" class="v-leaf"/>
+      </g>
+      <g id="tower">
+        <rect x="-30" y="-172" width="60" height="172" rx="8" class="v-stone"/>
+        <path d="M-46 -170 L0 -232 L46 -170 Z" class="v-roof"/>
+        <rect x="-36" y="-192" width="72" height="14" rx="7" class="v-gold"/>
+        <rect x="-13" y="-140" width="26" height="32" rx="4" class="v-window"/>
+      </g>
+      <g id="hut">
+        <rect x="-62" y="-80" width="124" height="80" rx="8" class="v-wood"/>
+        <path d="M-80 -78 L0 -142 L80 -78 Z" class="v-roof"/>
+        <rect x="-18" y="-50" width="36" height="50" rx="4" class="v-wood-dark"/>
+        <rect x="-48" y="-64" width="20" height="22" rx="3" class="v-window"/>
+        <rect x="28" y="-64" width="20" height="22" rx="3" class="v-window"/>
+      </g>
+      <g id="balloon">
+        <circle cx="0" cy="0" r="30" class="v-balloon"/>
+        <path d="M-24 16 L-12 44 L12 44 L24 16 Z" class="v-basket"/>
+        <path d="M-30 6 L-12 44 M30 6 L12 44" class="v-rope"/>
+      </g>
+    </defs>
+
+    <path class="m-far" d="M0 468 L120 336 L240 428 L360 304 L500 452 L620 360 L720 458 L850 322 L980 440 L1100 352 L1240 460 L1360 372 L1440 452 L1440 560 L0 560 Z"/>
+    <path class="m-mid" d="M0 540 L160 452 L300 542 L450 424 L610 550 L760 474 L910 560 L1060 452 L1210 550 L1340 482 L1440 552 L1440 760 L0 760 Z"/>
+    <path class="v-grass" d="M0 612 Q360 572 720 596 T1440 612 L1440 760 L0 760 Z"/>
+
+    <use href="#tree" x="250" y="628" class="s"/>
+    <use href="#tree" x="330" y="650" class="s"/>
+    <use href="#tree" x="1120" y="650" class="s"/>
+    <use href="#tree" x="1200" y="628" class="s"/>
+    <use href="#hut" x="390" y="656"/>
+    <use href="#hut" x="1050" y="656"/>
+
+    <g class="walls">
+      <rect x="470" y="612" width="150" height="34" rx="6" class="v-stone-dark"/>
+      <rect x="820" y="612" width="150" height="34" rx="6" class="v-stone-dark"/>
+      <rect x="600" y="612" width="240" height="34" rx="6" class="v-stone-dark"/>
+      <rect x="480" y="602" width="16" height="14" rx="3" class="v-stone"/>
+      <rect x="512" y="602" width="16" height="14" rx="3" class="v-stone"/>
+      <rect x="544" y="602" width="16" height="14" rx="3" class="v-stone"/>
+      <rect x="880" y="602" width="16" height="14" rx="3" class="v-stone"/>
+      <rect x="912" y="602" width="16" height="14" rx="3" class="v-stone"/>
+      <rect x="944" y="602" width="16" height="14" rx="3" class="v-stone"/>
+    </g>
+
+    <use href="#tower" x="590" y="646"/>
+    <use href="#tower" x="850" y="646"/>
+
+    <g class="hall" transform="translate(720,650)">
+      <rect x="-112" y="-122" width="224" height="122" rx="10" class="v-stone"/>
+      <path d="M-142 -120 L0 -220 L142 -120 Z" class="v-roof"/>
+      <rect x="-32" y="-66" width="64" height="66" rx="6" class="v-wood"/>
+      <circle cx="0" cy="-36" r="3" class="v-gold"/>
+      <rect x="-86" y="-86" width="28" height="38" rx="4" class="v-window"/>
+      <rect x="58" y="-86" width="28" height="38" rx="4" class="v-window"/>
+      <rect x="-72" y="-170" width="144" height="12" rx="6" class="v-gold"/>
+      <path d="M0 -220 L0 -274" class="v-pole"/>
+      <path d="M0 -274 L48 -258 L0 -242 Z" class="v-flag"/>
+    </g>
+
+    <path class="v-path" d="M690 760 Q700 692 702 646 L738 646 Q740 700 762 760 Z"/>
+    <use href="#tree" x="520" y="672" class="s"/>
+    <use href="#tree" x="920" y="672" class="s"/>
+
+    <g class="balloons">
+      <use href="#balloon" transform="translate(1180,150)"/>
+      <use href="#balloon" transform="translate(1010,110) scale(.7)"/>
+    </g>
+  </svg>
+  <div class="embers" id="embers"></div>
+  <div class="vignette"></div>
+</div>
+
+<header class="hud">
+  <div class="brand">
+    <svg class="crest" viewBox="0 0 64 72" aria-hidden="true">
+      <defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a0"/><stop offset=".5" stop-color="#ffc23c"/><stop offset="1" stop-color="#c47c10"/></linearGradient></defs>
+      <path d="M32 3 L59 11 V34 C59 53 46 65 32 71 C18 65 5 53 5 34 V11 Z" fill="#8a2f22" stroke="#2a1a0c" stroke-width="4"/>
+      <path d="M32 9 L53 15 V34 C53 50 43 60 32 65 C21 60 11 50 11 34 V15 Z" fill="url(#cg)" stroke="#2a1a0c" stroke-width="3"/>
+      <path d="M32 22 L37 32 L48 34 L40 42 L42 53 L32 47 L22 53 L24 42 L16 34 L27 32 Z" fill="#8a2f22" stroke="#2a1a0c" stroke-width="2"/>
+    </svg>
+    <div class="brand-text">
+      <span class="brand-top">LITTLE CLAN</span>
+      <span class="brand-sub">DIGITAL LETTERS</span>
+    </div>
+  </div>
+
+  <div class="hud-actions">
+    <div class="resource" title="Letters saved">
+      <span class="coin" aria-hidden="true"></span>
+      <b id="letterCount">0</b>
+    </div>
+    <button class="icon-btn" id="themeBtn" type="button" title="Switch light / dark" aria-label="Switch light and dark mode">
+      <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm0-4.5 1.7 3.2 3.4-1.4 1.4 3.4 3.4 1.4-1.4 3.4 3.4 1.4-3.4 1.4-1.4 3.4-3.4-1.4L12 23l-1.7-3.2-3.4 1.4-1.4-3.4L2.1 15.4l1.4-3.4L.1 10.6l3.4-1.4L4.9 5.8l3.4 1.4L12 1Z" fill="currentColor" opacity=".28"/><circle cx="12" cy="12" r="4.6" fill="currentColor"/></svg>
+      <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.4A8.5 8.5 0 0 1 8.6 4a8.5 8.5 0 1 0 11.4 11.4Z" fill="currentColor"/></svg>
+    </button>
+    <button class="icon-btn" id="sceneBtn" type="button" title="Change background" aria-label="Change background">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19 8.5 8l4.2 6.4L15.5 11 22 19H2Zm5-11.5a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4Z" fill="currentColor"/></svg>
+    </button>
+    <button class="icon-btn" id="archiveBtn" type="button" title="Saved letters" aria-label="Open saved letters">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v2H3V5a2 2 0 0 1 2-2Zm-2 6h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9Zm5 3v2h8v-2H8Z" fill="currentColor"/></svg>
+    </button>
+    <button class="icon-btn" id="personalizeBtn" type="button" title="Personalize names" aria-label="Personalize names">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17.2 15.5 5.7l2.8 2.8L6.8 20H4v-2.8Zm14.2-13a2 2 0 0 1 0 2.8l-1.1 1.1-2.8-2.8 1.1-1.1a2 2 0 0 1 2.8 0Z" fill="currentColor"/></svg>
+    </button>
+    <button class="icon-btn" id="soundBtn" type="button" title="Sound is on" aria-label="Toggle sound" aria-pressed="true">
+      <svg class="snd-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4V9Zm12.5-1.9a6 6 0 0 1 0 9.8v-2.3a3.6 3.6 0 0 0 0-5.2V7.1Z" fill="currentColor"/></svg>
+      <svg class="snd-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4V9Zm11.6 1.2 1.4-1.4 2.1 2.1 2.1-2.1 1.4 1.4-2.1 2.1 2.1 2.1-1.4 1.4-2.1-2.1-2.1 2.1-1.4-1.4 2.1-2.1-2.1-2.1Z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="stage">
+  <section class="plaque">
+    <span class="ribbon" id="plaqueKicker">CLAN MAIL</span>
+    <h1 id="openTitle">Sending you little digital letters,<br><span>until I can get you a real one.</span></h1>
+    <button class="cta" id="openBtn" type="button"><span>Write a little letter</span></button>
+    <p class="hint" id="hint">Type it, then send the link to your favorite person.</p>
+  </section>
+</main>
+
+<div class="overlay" id="letterOverlay" hidden>
+  <div class="parchment" id="parchment" role="dialog" aria-modal="true" aria-labelledby="lTitle">
+    <button class="close-x" id="closeLetter" aria-label="Close letter">&times;</button>
+    <div class="parchment-inner">
+      <div class="letter-meta">
+        <span class="date-chip" id="lDate"></span>
+        <span class="edit-hint" id="editHint">Click any line to write</span>
+      </div>
+      <div class="letter-crest" aria-hidden="true">&#10022;</div>
+      <h2 class="letter-title editable" id="lTitle" contenteditable="true" role="textbox" aria-label="Letter title" data-placeholder="Give your letter a title"></h2>
+      <p class="salutation editable" id="lSalutation" contenteditable="true" role="textbox" aria-label="Greeting" data-placeholder="Dear you,"></p>
+      <div class="letter-body editable" id="lBody" contenteditable="true" role="textbox" aria-label="Letter body" data-placeholder="Write whatever is in your heart..."></div>
+      <p class="letter-ps editable" id="lPs" contenteditable="true" role="textbox" aria-label="Postscript" data-placeholder="P.S. (optional)"></p>
+      <div class="signoff">
+        <p class="wish editable" id="lWish" contenteditable="true" role="textbox" aria-label="Sign off" data-placeholder="With love,"></p>
+        <p class="sign-name editable" id="lSign" contenteditable="true" role="textbox" aria-label="Your name" data-placeholder="Your name"></p>
+      </div>
+      <div class="letter-footer">
+        <div class="seal" id="lSeal" aria-hidden="true">&#9829;</div>
+        <div class="delivery">Sent by dragon post</div>
+        <div class="letter-actions">
+          <button class="coc-btn small" id="shareBtn" type="button">Share letter</button>
+          <button class="coc-btn small ghost" id="saveBtn" type="button">Save</button>
+          <button class="coc-btn small ghost" id="newBtn" type="button">New</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="archiveOverlay" hidden>
+  <div class="panel archive-panel" role="dialog" aria-modal="true" aria-labelledby="archiveTitle">
+    <button class="close-x" id="closeArchive" aria-label="Close archive">&times;</button>
+    <h2 id="archiveTitle">Saved Letters</h2>
+    <p class="panel-sub">Little letters you have written, kept safe until you need them.</p>
+    <div class="archive-grid" id="archiveGrid"></div>
+  </div>
+</div>
+
+<div class="overlay" id="shareOverlay" hidden>
+  <div class="panel share-panel" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <button class="close-x" id="closeShare" aria-label="Close share">&times;</button>
+    <h2 id="shareTitle">Your letter link is ready</h2>
+    <p class="panel-sub">Send this link. When they open it, your letter is waiting for them.</p>
+    <label class="field">
+      <span>Letter link</span>
+      <textarea id="shareLink" rows="3" readonly aria-label="Shareable letter link"></textarea>
+    </label>
+    <div class="share-actions">
+      <button class="coc-btn" id="copyLink" type="button">Copy link</button>
+      <button class="coc-btn ghost" id="previewLink" type="button">Preview</button>
+    </div>
+    <p class="compose-note" id="shareNote">Everything lives inside the link. Nothing is uploaded anywhere.</p>
+  </div>
+</div>
+
+<div class="overlay" id="looksOverlay" hidden>
+  <div class="panel looks-panel" role="dialog" aria-modal="true" aria-labelledby="looksTitle">
+    <button class="close-x" id="closeLooks" aria-label="Close backgrounds">&times;</button>
+    <h2 id="looksTitle">Choose Your View</h2>
+    <p class="panel-sub">Pick the world behind your letters, and flip the mood.</p>
+    <div class="scene-grid" id="sceneGrid">
+      <button class="scene-swatch" data-scene="meadow" type="button"><span class="sw sw-meadow"></span>Meadow</button>
+      <button class="scene-swatch" data-scene="dusk" type="button"><span class="sw sw-dusk"></span>Dusk</button>
+      <button class="scene-swatch" data-scene="night" type="button"><span class="sw sw-night"></span>Night Raid</button>
+      <button class="scene-swatch" data-scene="frost" type="button"><span class="sw sw-frost"></span>Frost</button>
+    </div>
+    <div class="theme-row">
+      <span>Appearance</span>
+      <div class="seg" role="group" aria-label="Light or dark appearance">
+        <button class="seg-btn" data-theme="light" type="button">Light</button>
+        <button class="seg-btn" data-theme="dark" type="button">Dark</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="personalizeOverlay" hidden>
+  <div class="panel personalize-panel" role="dialog" aria-modal="true" aria-labelledby="personalizeTitle">
+    <button class="close-x" id="closePersonalize" aria-label="Close personalize">&times;</button>
+    <h2 id="personalizeTitle">Personalize</h2>
+    <p class="panel-sub">These names fill in your letters so they feel personal.</p>
+    <label class="field">
+      <span>Who is this for?</span>
+      <input id="inputRecipient" maxlength="24" placeholder="you" autocomplete="off">
+    </label>
+    <label class="field">
+      <span>Who is it from?</span>
+      <input id="inputSender" maxlength="24" placeholder="me" autocomplete="off">
+    </label>
+    <button class="coc-btn" id="savePersonalize" type="button">Save Names</button>
+    <button class="reset-link" id="resetProgress" type="button">Clear saved letters</button>
+  </div>
+</div>
+
+<div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;background:#123;color:#fff;font-family:sans-serif;z-index:999">Please enable JavaScript to open your letters.</p></noscript>
+<script src="app.js"></script>
+</body>
+</html>
